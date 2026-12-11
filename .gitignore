@@ -14,7 +14,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+/lib/
 lib64/
 parts/
 sdist/
@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Aplicação web e ferramentas locais
+node_modules/
+.next/
+/out/
+.vercel/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Catálogo gerado por npm run sync
+/data/catalogo.json
+/data/catalogo-*.tmp
