@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "outputDirectory": "public",
+  "outputDirectory": "apps/web/dist",
   "functions": {
-    "api/vagas.js": { "includeFiles": "data/catalogo.json" }
+    "api/vagas.ts": { "includeFiles": "data/catalogo.json" }
   }
 }

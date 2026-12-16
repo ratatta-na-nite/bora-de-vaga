@@ -5,10 +5,25 @@
   "license": "MIT",
   "type": "module",
   "engines": { "node": "24.x" },
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "sync": "node scripts/sync.js",
-    "build": "npm run sync",
-    "dev": "node scripts/dev.js",
-    "test": "node --test"
+    "sync": "node apps/api/src/sync/run.ts",
+    "build": "npm run build:web && npm run sync",
+    "build:web": "npm run build -w @bora/web",
+    "dev": "node scripts/dev.ts",
+    "test": "node --test",
+    "fmt": "oxfmt apps packages api scripts",
+    "typecheck": "tsc -p tsconfig.json && npm run typecheck --workspaces",
+    "check": "oxfmt --check apps packages api scripts && oxlint --deny-warnings apps packages api scripts && npm run typecheck && npm test && npm run build:web"
+  },
+  "dependencies": {
+    "@bora/api": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
   }
 }

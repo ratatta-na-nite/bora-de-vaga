@@ -7,11 +7,29 @@ Projeto de código aberto para ajudar estudantes a encontrar estágios em todo o
 Com Node.js 24 e npm, execute na raiz do repositório:
 
 ```sh
+npm ci
 npm run sync
 npm run dev
 ```
 
-Abra [a busca local](http://127.0.0.1:3000). A sincronização consulta fontes públicas, sem login ou curso do estudante. Ela grava o catálogo em `data/catalogo.json`. Repita `npm run sync` para atualizá-lo. A busca continua atendendo enquanto a atualização é preparada. Execute `npm test` para testar a coleta com dados fictícios.
+Abra [a busca local](http://127.0.0.1:3000). A sincronização consulta fontes públicas, sem login ou curso do estudante. Ela grava o catálogo em `data/catalogo.json`. Se o catálogo já existir, basta iniciar com `npm run dev`. Repita `npm run sync` quando quiser atualizá-lo. A busca continua atendendo enquanto a atualização é preparada.
+
+## Estrutura e verificação
+
+O repositório usa TypeScript e workspaces npm. A interface em TypeScript e Vite fica em `apps/web`. A API e a sincronização ficam em `apps/api`. Os tipos, o cliente de busca e as regras compartilhadas estão em `packages/core`. Os adaptadores dos portais ficam em `packages/sources`. Veja a [arquitetura e o fluxo de dados](docs/arquitetura.md).
+
+| Comando na raiz | Uso |
+| --- | --- |
+| `npm test` | Executa os testes da coleta, API, cliente e interface com dados fictícios. |
+| `npm run fmt` | Formata o código dos workspaces, a função da Vercel e os scripts. |
+| `npm run typecheck` | Verifica os tipos dos scripts, dos workspaces e dos testes. |
+| `npm run check` | Verifica formatação, lint e tipos, executa os testes e compila a web sem consultar os portais. |
+| `npm run build:web` | Gera somente a interface em `apps/web/dist`. |
+| `npm run build` | Compila a interface e atualiza o catálogo usando as fontes públicas. |
+
+O [workflow de verificação](.github/workflows/ci.yml) executa `npm ci` e `npm run check` em pull requests para `main`. Os testes da interface usam jsdom e o HTML da aplicação.
+
+## Fontes
 
 | Fonte | Recorte inicial |
 | --- | --- |
@@ -26,11 +44,11 @@ A coleta padrão consulta até duas páginas de 50 anúncios por fonte paginada.
 
 `GET /api/vagas` consulta o último catálogo. Os parâmetros opcionais são `q` (palavras do título, empresa, localidade ou modalidade), `fonte` e `pagina` (a partir de 1). A resposta contém o total após os filtros, até 20 vagas por página e o estado de cada fonte. Cada vaga traz um ID com origem, campos disponíveis e a URL oficial. [Exemplo de busca local](http://127.0.0.1:3000/api/vagas?fonte=gupy&q=estagio)
 
-Se uma coleta falhar, a sincronização reaproveita a última leitura bem-sucedida daquela fonte quando há um catálogo local anterior. Quando todas falham, o comando termina com erro e preserva o arquivo anterior.
+A sincronização recusa execuções simultâneas para o mesmo catálogo. Se uma coleta falhar por erro de rede, formato ou paginação, a sincronização reaproveita a última leitura bem-sucedida daquela fonte quando há um catálogo local anterior. Quando todas falham, o comando termina com erro e preserva o arquivo anterior.
 
 ## Vercel
 
-A configuração usa `npm run build` para gerar o catálogo, publica a interface da pasta `public/` e inclui o JSON na função `api/vagas.js`. Cada novo build consulta as fontes novamente. Builds limpos começam sem catálogo anterior. A atualização entre deploys exigirá armazenamento persistente e uma coleta agendada. As condições de republicação dos portais seguem em avaliação. [Proposta de arquitetura](docs/arquitetura.md)
+A configuração usa a raiz do repositório, executa `npm run build`, publica `apps/web/dist` e inclui `data/catalogo.json` na função `api/vagas.ts`. Cada novo build consulta as fontes novamente. Builds limpos começam sem catálogo anterior. A atualização entre deploys exigirá armazenamento persistente e uma coleta agendada. As condições de republicação dos portais seguem em avaliação.
 
 ## Como contribuir agora
 

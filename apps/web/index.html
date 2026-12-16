@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bora de Vaga · Buscar estágios</title>
+  </head>
+  <body>
+    <main>
+      <header>Bora de Vaga</header>
+      <h1>Buscar estágios</h1>
+      <form id="busca" role="search">
+        <label>
+          Palavra-chave
+          <input name="q" type="search" placeholder="Cargo, empresa ou localidade" />
+        </label>
+        <label>
+          Fonte
+          <select name="fonte">
+            <option value="">Todas as fontes</option>
+          </select>
+        </label>
+        <button>Buscar</button>
+      </form>
+      <noscript>
+        Ative o JavaScript para usar a busca ou
+        <a href="/api/vagas">consulte as vagas em JSON.</a>
+      </noscript>
+      <p id="resumo" role="status"></p>
+      <p id="aviso"></p>
+      <ul id="resultados" aria-label="Estágios encontrados"></ul>
+      <nav id="paginacao" hidden aria-label="Paginação">
+        <button id="anterior" type="button">Anterior</button>
+        <span id="pagina"></span>
+        <button id="proxima" type="button">Próxima</button>
+      </nav>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

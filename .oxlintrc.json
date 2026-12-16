@@ -1,0 +1,20 @@
+{
+  "ignorePatterns": ["**/dist/**"],
+  "overrides": [
+    {
+      "files": ["apps/web/src/**", "packages/core/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          { "patterns": ["node:*", "@bora/api", "@bora/api/*", "@bora/sources", "@bora/web"] }
+        ]
+      }
+    },
+    {
+      "files": ["apps/api/src/vagas/**", "api/**"],
+      "rules": {
+        "no-restricted-imports": ["error", "@bora/sources"]
+      }
+    }
+  ]
+}

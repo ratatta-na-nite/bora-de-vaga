@@ -1,0 +1,16 @@
+{
+  "name": "@bora/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./vagas": "./src/vagas.ts",
+    "./contracts": "./src/contracts.ts",
+    "./queries/vagas": "./src/queries/vagas.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

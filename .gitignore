@@ -227,6 +227,7 @@ node_modules/
 .next/
 /out/
 .vercel/
+.playwright-mcp/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
@@ -237,4 +238,5 @@ Thumbs.db
 
 # Catálogo gerado por npm run sync
 /data/catalogo.json
+/data/catalogo.json.lock/
 /data/catalogo-*.tmp
